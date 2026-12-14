@@ -1,0 +1,92 @@
+{
+  "version": "0.2",
+  "language": "en",
+  "words": [
+    "commo",
+    "healthz",
+    "htmx",
+    "Izuku",
+    "livez",
+    "readyz",
+    "Unauthenticator",
+    "Usagef",
+    "HSTS",
+    "rtnl",
+    "testdata"
+  ],
+  "ignoreWords": [
+    "gofmt",
+    "honnef",
+    "cmpt",
+    "dbinfo",
+    "dbname",
+    "pclaims",
+    "perr",
+    "serr",
+    "errc",
+    "atks",
+    "rtks",
+    "mattn",
+    "modernc",
+    "NOCASE",
+    "oidcclient",
+    "oidcclients",
+    "otelslog",
+    "JWKSURI",
+    "IDSQL",
+    "TOSURI",
+    "fsys",
+    "tmpl",
+    "keyid",
+    "mkkey",
+    "ldflags",
+    "GOARCH",
+    "libc",
+    "tonistiigi",
+    "buildx",
+    "habanero",
+    "PGHOST",
+    "staticcheck"
+  ],
+  "ignorePaths": [
+    "**/*_gen.go",
+    "**/*_gen_test.go",
+    "go.mod",
+    "go.sum"
+  ],
+  "patterns": [
+    {
+      "name": "GoImportBlock",
+      "pattern": "/^import\\s*\\([\\s\\S]*?^\\)/gm",
+      "description": "Multi-line Go import ( ... ) block"
+    },
+    {
+      "name": "GoImportLine",
+      "pattern": "/^import\\s+[^(\\s].*$/gm",
+      "description": "Single line Go import statement"
+    },
+    {
+      "name": "GoErrArgsVars",
+      "pattern": "/\\b(?:[a-z](?:err|args)|(?:err|args)[a-z])\\b/gi",
+      "description": "Go variable names with a single character before or after err or args (e.g. perr, errc, nargs, argsv)"
+    }
+  ],
+  "languageSettings": [
+    {
+      "languageId": "go",
+      "ignoreRegExpList": [
+        "GoImportBlock",
+        "GoImportLine",
+        "GoErrArgsVars"
+      ]
+    }
+  ],
+  "userWords": [
+    "Bengfort",
+    "Bilbro",
+    "Keleher",
+    "Konstantinos",
+    "Lamport",
+    "Xirogiannopoulos"
+  ]
+}
