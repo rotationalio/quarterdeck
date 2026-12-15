@@ -76,7 +76,7 @@ func (s *Server) CreateOIDCClient(c *gin.Context) {
 
 	if err = in.Validate(true); err != nil {
 		c.Error(err)
-		c.JSON(http.StatusUnprocessableEntity, api.Error(err))
+		c.JSON(errors.StatusCode(err), api.Error(err))
 		return
 	}
 
@@ -188,7 +188,7 @@ func (s *Server) UpdateOIDCClient(c *gin.Context) {
 
 	if err = in.Validate(false); err != nil {
 		c.Error(err)
-		c.JSON(http.StatusUnprocessableEntity, api.Error(err))
+		c.JSON(errors.StatusCode(err), api.Error(err))
 		return
 	}
 

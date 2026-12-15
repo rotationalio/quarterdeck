@@ -2,6 +2,7 @@ package api
 
 import (
 	"go.rtnl.ai/quarterdeck/pkg/auth/passwords"
+	"go.rtnl.ai/quarterdeck/pkg/errors"
 )
 
 // Model for a change password request
@@ -17,24 +18,24 @@ type ProfilePassword struct {
 // access to the database store.
 func (p *ProfilePassword) Validate() (err error) {
 	if p.Current == "" {
-		err = ValidationError(err, MissingField("current"))
+		err = errors.ValidationError(err, errors.MissingField("current"))
 	}
 
 	if p.Password == "" {
-		err = ValidationError(err, MissingField("password"))
+		err = errors.ValidationError(err, errors.MissingField("password"))
 	} else if len(p.Password) < 8 {
-		err = ValidationError(err, IncorrectField("password", "must be at least 8 characters long"))
+		err = errors.ValidationError(err, errors.IncorrectField("password", "must be at least 8 characters long"))
 	} else {
 		// Validate password strength
 		if _, verr := passwords.Strength(p.Password); verr != nil {
-			err = ValidationError(err, IncorrectField("password", verr.Error()))
+			err = errors.ValidationError(err, errors.InvalidField("password", verr))
 		}
 	}
 
 	if p.Confirm == "" {
-		err = ValidationError(err, MissingField("confirm"))
+		err = errors.ValidationError(err, errors.MissingField("confirm"))
 	} else if p.Password != p.Confirm {
-		err = ValidationError(err, IncorrectField("confirm", "does not match the password"))
+		err = errors.ValidationError(err, errors.IncorrectField("confirm", "does not match the password"))
 	}
 
 	return err

@@ -5,6 +5,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 	"go.rtnl.ai/quarterdeck/pkg/api/v1"
+	"go.rtnl.ai/quarterdeck/pkg/errors"
 )
 
 func TestProfilePasswordValidate(t *testing.T) {
@@ -31,5 +32,12 @@ func TestProfilePasswordValidate(t *testing.T) {
 		for i, tc := range tests {
 			require.Error(t, tc.Validate(), "test case %d failed", i)
 		}
+	})
+
+	t.Run("WeakPassword", func(t *testing.T) {
+		pw := &api.ProfilePassword{Password: "notsecureenough", Confirm: "notsecureenough", Current: "supersecretsquirrel"}
+		err := pw.Validate()
+		require.ErrorIs(t, err, errors.ErrPasswordStrength, "the strength error must be reachable through the validation errors")
+		require.EqualError(t, err, "invalid field password: "+errors.ErrPasswordStrength.Error(), "the field error must carry the strength error's message")
 	})
 }

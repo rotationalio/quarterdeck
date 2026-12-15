@@ -89,7 +89,7 @@ func (s *Server) CreateAPIKey(c *gin.Context) {
 	// Validate the API key to be created
 	if err = in.Validate(); err != nil {
 		c.Error(err)
-		c.JSON(http.StatusUnprocessableEntity, api.Error(err))
+		c.JSON(errors.StatusCode(err), api.Error(err))
 		return
 	}
 
@@ -282,7 +282,7 @@ func (s *Server) UpdateAPIKey(c *gin.Context) {
 	// Validate the API key to be updated
 	if err = in.Validate(); err != nil {
 		c.Error(err)
-		c.JSON(http.StatusUnprocessableEntity, api.Error(err))
+		c.JSON(errors.StatusCode(err), api.Error(err))
 		return
 	}
 

@@ -2,11 +2,10 @@ package api
 
 import (
 	"database/sql"
-	"errors"
 	"net/mail"
 	"time"
 
-	qde "go.rtnl.ai/quarterdeck/pkg/errors"
+	"go.rtnl.ai/quarterdeck/pkg/errors"
 	"go.rtnl.ai/quarterdeck/pkg/store/v1/models"
 	"go.rtnl.ai/ulid"
 )
@@ -50,7 +49,7 @@ func NewUser(model *models.User) (out *User, err error) {
 
 	var roles []*models.Role
 	if roles, err = model.Roles(); err != nil {
-		if !errors.Is(err, qde.ErrMissingAssociation) {
+		if !errors.Is(err, errors.ErrMissingAssociation) {
 			return nil, err
 		}
 		roles = []*models.Role{}
@@ -109,33 +108,33 @@ func NewUserPage(page *models.UserPage) (out *UserPage, err error) {
 
 func (u *User) Validate() (err error) {
 	if !u.ID.IsZero() {
-		err = ValidationError(err, ReadOnlyField("id"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("id"))
 	}
 
 	if u.Email == "" {
-		err = ValidationError(err, MissingField("email"))
+		err = errors.ValidationError(err, errors.MissingField("email"))
 	} else {
 		if _, perr := mail.ParseAddress(u.Email); perr != nil {
-			err = ValidationError(err, IncorrectField("email", perr.Error()))
+			err = errors.ValidationError(err, errors.IncorrectField("email", perr.Error()))
 		}
 	}
 
 	if !u.LastLogin.IsZero() {
-		err = ValidationError(err, ReadOnlyField("last_login"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("last_login"))
 	}
 
 	// TODO validate Roles
 
 	if len(u.Permissions) != 0 {
-		err = ValidationError(err, ReadOnlyField("permissions"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("permissions"))
 	}
 
 	if !u.Created.IsZero() {
-		err = ValidationError(err, ReadOnlyField("created"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("created"))
 	}
 
 	if !u.Modified.IsZero() {
-		err = ValidationError(err, ReadOnlyField("modified"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("modified"))
 	}
 
 	return err

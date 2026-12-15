@@ -239,7 +239,7 @@ func TestCreateOIDCClient(t *testing.T) {
 		srv.CreateOIDCClient(c)
 
 		// assert response
-		require.Equal(t, http.StatusUnprocessableEntity, w.Code)
+		require.Equal(t, http.StatusBadRequest, w.Code, "invalid input must be a bad request")
 		reply := parseReply(t, w)
 		require.Contains(t, reply.Error, "redirect_uris")
 	})
@@ -526,7 +526,7 @@ func TestUpdateOIDCClient(t *testing.T) {
 		srv.UpdateOIDCClient(c)
 
 		// assert response
-		require.Equal(t, http.StatusUnprocessableEntity, w.Code)
+		require.Equal(t, http.StatusBadRequest, w.Code, "invalid input must be a bad request")
 		reply := parseReply(t, w)
 		require.Contains(t, reply.Error, "redirect_uris")
 	})
