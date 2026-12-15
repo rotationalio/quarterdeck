@@ -109,7 +109,7 @@ func (s *Server) CreateUser(c *gin.Context) {
 	// Validate the user to be created
 	if err = user.Validate(); err != nil {
 		c.Error(err)
-		c.JSON(http.StatusUnprocessableEntity, api.Error(err))
+		c.JSON(errors.StatusCode(err), api.Error(err))
 		return
 	}
 
@@ -244,7 +244,7 @@ func (s *Server) UpdateUser(c *gin.Context) {
 	// Validate the user to be updated
 	if err = user.Validate(); err != nil {
 		c.Error(err)
-		c.JSON(http.StatusUnprocessableEntity, api.Error(err))
+		c.JSON(errors.StatusCode(err), api.Error(err))
 		return
 	}
 
@@ -490,9 +490,9 @@ func (s *Server) ResetPassword(c *gin.Context) {
 
 	// Validate the change password input
 	if err = in.Validate(); err != nil {
-		// If the token is invalid or missing, return a 422.
+		// If the token is invalid or missing, return a 400.
 		c.Error(errors.ErrInvalidResetPasswordRequest)
-		c.JSON(http.StatusUnprocessableEntity, api.Error(err))
+		c.JSON(errors.StatusCode(err), api.Error(err))
 		return
 	}
 
