@@ -1,5 +1,7 @@
 package scene
 
+import "go.rtnl.ai/quarterdeck/pkg/errors"
+
 type Error struct {
 	Scene
 	Error        string
@@ -7,7 +9,8 @@ type Error struct {
 	Support      string
 }
 
-// Create an error scene with the given error message.
+// Create an error scene with the given error message. If err has a StatusError in its
+// chain, the page shows its message without the status code.
 func (s Scene) Error(err error) *Error {
 	e := &Error{
 		Scene:        s,
@@ -16,7 +19,12 @@ func (s Scene) Error(err error) *Error {
 	}
 
 	if err != nil {
-		e.Error = err.Error()
+		var serr *errors.StatusError
+		if errors.As(err, &serr) {
+			e.Error = serr.Message
+		} else {
+			e.Error = err.Error()
+		}
 	}
 
 	return e

@@ -3,8 +3,11 @@ package errors
 import (
 	"errors"
 	"fmt"
+	"net/http"
 )
 
+// Errors that reach API clients are status errors, so that the server can reply with
+// their code; the other errors are internal and are mapped to a status by the handler.
 var (
 	// Database DSN errors
 	ErrDSNParse      = errors.New("could not parse dsn")
@@ -41,25 +44,25 @@ var (
 	ErrCouldNotCreateUser                   = errors.New("could not create user")
 	ErrCouldNotParseResetPasswordRequest    = errors.New("could not parse reset password request")
 	ErrCouldNotUpsertExistingUser           = errors.New("could not upsert existing user")
-	ErrCSRFRequestRejected                  = errors.New("CSRF request rejected")
-	ErrInternal                             = errors.New("could not complete request due to an internal error: admins have been notified")
+	ErrCSRFRequestRejected                  = Status(http.StatusForbidden, "CSRF request rejected")
+	ErrInternal                             = Status(http.StatusInternalServerError, "could not complete request due to an internal error: admins have been notified")
 	ErrInvalidOrExpiredResetPasswordLink    = errors.New("reset password link is invalid or expired")
 	ErrInvalidResetPasswordRequest          = errors.New("reset password request is invalid")
-	ErrNotAccepted                          = errors.New("the accepted formats are not offered by the server")
-	ErrNotAllowed                           = errors.New("the requested action is not allowed")
+	ErrNotAccepted                          = Status(http.StatusNotAcceptable, "the accepted formats are not offered by the server")
+	ErrNotAllowed                           = Status(http.StatusMethodNotAllowed, "the requested action is not allowed")
 	ErrRejectedResetPasswordLink            = errors.New("reset password link was rejected")
 	ErrResetPasswordCookieMissing           = errors.New("reset password token cookie is missing")
 
 	// Parsing errors
-	ErrBindJSON = errors.New("could not parse application/json request body")
+	ErrBindJSON = Status(http.StatusBadRequest, "could not parse application/json request body")
 
 	// Authentication errors
-	ErrAuthRequired              = errors.New("this endpoint requires authentication")
-	ErrEmailNotVerified          = errors.New("please check your email to verify your account before logging in")
+	ErrAuthRequired              = Status(http.StatusUnauthorized, "this endpoint requires authentication")
+	ErrEmailNotVerified          = Status(http.StatusUnauthorized, "please check your email to verify your account before logging in")
 	ErrEmptyDerivedKeyOrPassword = errors.New("cannot verify empty derived key or password")
 	ErrEmptyDerivedKeyPassword   = errors.New("cannot create derived key for empty password")
 	ErrExpiredToken              = errors.New("verification token is expired")
-	ErrFailedAuthentication      = errors.New("login failed, please check your credentials")
+	ErrFailedAuthentication      = Status(http.StatusUnauthorized, "login failed, please check your credentials")
 	ErrInvalidAuthToken          = errors.New("invalid authorization token")
 	ErrInvalidKeyID              = errors.New("invalid key id")
 	ErrLoginEmailNotVerified     = errors.New("login failed: email is not verified")
@@ -73,7 +76,7 @@ var (
 	ErrNoLoginURL                = errors.New("no login URL configured to redirect the user to")
 	ErrNoRefreshToken            = errors.New("cannot reauthenticate: no refresh token in request")
 	ErrNoSigningKeys             = errors.New("claims issuer has no signing keys configured")
-	ErrNotAuthorized             = errors.New("user does not have permission to perform this operation")
+	ErrNotAuthorized             = Status(http.StatusForbidden, "user does not have permission to perform this operation")
 	ErrNoUserInfo                = errors.New("no user info found on the request context")
 	ErrParseBearer               = errors.New("could not parse Bearer token from Authorization header")
 	ErrPasswordEmpty             = errors.New("password must not be an empty string")

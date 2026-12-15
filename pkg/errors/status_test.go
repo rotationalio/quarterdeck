@@ -72,3 +72,29 @@ func TestStatusCode(t *testing.T) {
 		})
 	}
 }
+
+// Checks the codes of the defined errors that reach API clients, so that a change to
+// one of them is deliberate.
+func TestClientErrorCodes(t *testing.T) {
+	tests := []struct {
+		err  error
+		code int
+	}{
+		{errors.ErrBindJSON, http.StatusBadRequest},
+		{errors.ErrAuthRequired, http.StatusUnauthorized},
+		{errors.ErrEmailNotVerified, http.StatusUnauthorized},
+		{errors.ErrFailedAuthentication, http.StatusUnauthorized},
+		{errors.ErrCSRFRequestRejected, http.StatusForbidden},
+		{errors.ErrNotAuthorized, http.StatusForbidden},
+		{errors.ErrNotAllowed, http.StatusMethodNotAllowed},
+		{errors.ErrNotAccepted, http.StatusNotAcceptable},
+		{errors.ErrInternal, http.StatusInternalServerError},
+		{errors.ErrNotFound, http.StatusInternalServerError},
+	}
+
+	for _, tc := range tests {
+		t.Run(http.StatusText(tc.code), func(t *testing.T) {
+			require.Equal(t, tc.code, errors.StatusCode(tc.err), "%q must reply with its status code; store errors such as ErrNotFound stay internal", tc.err)
+		})
+	}
+}
