@@ -3,6 +3,7 @@ package api
 import (
 	"strings"
 
+	"go.rtnl.ai/quarterdeck/pkg/errors"
 	"go.rtnl.ai/ulid"
 	"go.rtnl.ai/x/vero"
 )
@@ -16,18 +17,18 @@ type URLVerification struct {
 func (s *URLVerification) Validate() (err error) {
 	s.Token = strings.TrimSpace(s.Token)
 	if s.Token == "" {
-		return ValidationError(err, MissingField("token"))
+		return errors.ValidationError(err, errors.MissingField("token"))
 	}
 
 	var perr error
 	if s.token, perr = vero.Parse(s.Token); perr != nil {
-		return ValidationError(err, IncorrectField("token", perr.Error()))
+		return errors.ValidationError(err, errors.IncorrectField("token", perr.Error()))
 	}
 
 	// Check that the record ID is a ULID
 	var ulidID ulid.ULID
 	if err := ulidID.UnmarshalBinary(s.token.RecordID()); err != nil {
-		return ValidationError(err, IncorrectField("token", "record ID must be a valid ULID"))
+		return errors.ValidationError(err, errors.IncorrectField("token", "record ID must be a valid ULID"))
 	}
 	return nil
 }

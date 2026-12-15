@@ -6,6 +6,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 	"go.rtnl.ai/quarterdeck/pkg/api/v1"
+	"go.rtnl.ai/quarterdeck/pkg/errors"
 	"go.rtnl.ai/ulid"
 )
 
@@ -144,7 +145,7 @@ func validOIDCClient() *api.OIDCClient {
 // entry. If wantExact is non-empty, the error message must match exactly;
 // otherwise each substring in wantContains must be present in the message.
 func assertSingleValidationError(t *testing.T, err error, wantExact string, wantContains []string) {
-	var verr api.ValidationErrors
+	var verr errors.ValidationErrors
 	require.ErrorAs(t, err, &verr)
 	require.Len(t, verr, 1)
 

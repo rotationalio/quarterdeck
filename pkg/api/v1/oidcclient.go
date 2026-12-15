@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"time"
 
+	"go.rtnl.ai/quarterdeck/pkg/errors"
 	"go.rtnl.ai/quarterdeck/pkg/store/v1/models"
 	"go.rtnl.ai/ulid"
 )
@@ -102,38 +103,38 @@ func NewOIDCClientList(list *models.OIDCClientList) (out *OIDCClientList, err er
 func (o *OIDCClient) Validate(create bool) (err error) {
 	// check if ID is set on create
 	if create && !o.ID.IsZero() {
-		err = ValidationError(err, ReadOnlyField("id"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("id"))
 	}
 
 	// readonly fields
 	if o.ClientID != "" {
-		err = ValidationError(err, ReadOnlyField("client_id"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("client_id"))
 	}
 
 	if o.Secret != "" {
-		err = ValidationError(err, ReadOnlyField("secret"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("secret"))
 	}
 
 	if !o.CreatedBy.IsZero() {
-		err = ValidationError(err, ReadOnlyField("created_by"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("created_by"))
 	}
 
 	if !o.Created.IsZero() {
-		err = ValidationError(err, ReadOnlyField("created"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("created"))
 	}
 
 	if !o.Modified.IsZero() {
-		err = ValidationError(err, ReadOnlyField("modified"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("modified"))
 	}
 
 	// redirect_uris: at least one required; each must be valid URL
 	if len(o.RedirectURIs) == 0 {
-		err = ValidationError(err, MissingField("redirect_uris"))
+		err = errors.ValidationError(err, errors.MissingField("redirect_uris"))
 	} else {
 		for i, u := range o.RedirectURIs {
 			field := fmt.Sprintf("redirect_uris[%d]", i)
 			if perr := validateURI(field, u); perr != nil {
-				err = ValidationError(err, IncorrectField(field, perr.Error()))
+				err = errors.ValidationError(err, errors.IncorrectField(field, perr.Error()))
 			}
 		}
 	}
@@ -141,25 +142,25 @@ func (o *OIDCClient) Validate(create bool) (err error) {
 	// Optional URIs: when present, must be valid absolute URLs
 	if o.ClientURI != nil && *o.ClientURI != "" {
 		if perr := validateURI("client_uri", *o.ClientURI); perr != nil {
-			err = ValidationError(err, IncorrectField("client_uri", perr.Error()))
+			err = errors.ValidationError(err, errors.IncorrectField("client_uri", perr.Error()))
 		}
 	}
 
 	if o.LogoURI != nil && *o.LogoURI != "" {
 		if perr := validateURI("logo_uri", *o.LogoURI); perr != nil {
-			err = ValidationError(err, IncorrectField("logo_uri", perr.Error()))
+			err = errors.ValidationError(err, errors.IncorrectField("logo_uri", perr.Error()))
 		}
 	}
 
 	if o.PolicyURI != nil && *o.PolicyURI != "" {
 		if perr := validateURI("policy_uri", *o.PolicyURI); perr != nil {
-			err = ValidationError(err, IncorrectField("policy_uri", perr.Error()))
+			err = errors.ValidationError(err, errors.IncorrectField("policy_uri", perr.Error()))
 		}
 	}
 
 	if o.TOSURI != nil && *o.TOSURI != "" {
 		if perr := validateURI("tos_uri", *o.TOSURI); perr != nil {
-			err = ValidationError(err, IncorrectField("tos_uri", perr.Error()))
+			err = errors.ValidationError(err, errors.IncorrectField("tos_uri", perr.Error()))
 		}
 	}
 
@@ -169,7 +170,7 @@ func (o *OIDCClient) Validate(create bool) (err error) {
 			continue
 		}
 		if _, perr := mail.ParseAddress(c); perr != nil {
-			err = ValidationError(err, IncorrectField(fmt.Sprintf("contacts[%d]", i), perr.Error()))
+			err = errors.ValidationError(err, errors.IncorrectField(fmt.Sprintf("contacts[%d]", i), perr.Error()))
 		}
 	}
 

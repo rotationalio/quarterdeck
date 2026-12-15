@@ -79,23 +79,3 @@ type DetailError struct {
 	Field string `json:"field"`
 	Error string `json:"error"`
 }
-
-//===========================================================================
-// Field Validation Errors
-//===========================================================================
-
-// TODO(sc-42223): these aliases keep the Validate methods compiling while they move to
-// the helpers in pkg/errors; remove them once nothing in this package uses them.
-type (
-	FieldError       = errors.FieldError
-	ValidationErrors = errors.ValidationErrors
-)
-
-var (
-	MissingField    = errors.MissingField
-	IncorrectField  = errors.IncorrectField
-	ReadOnlyField   = errors.ReadOnlyField
-	OneOfMissing    = errors.OneOfMissing
-	OneOfTooMany    = errors.OneOfTooMany
-	ValidationError = errors.ValidationError
-)

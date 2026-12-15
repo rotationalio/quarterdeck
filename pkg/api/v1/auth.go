@@ -3,6 +3,8 @@ package api
 import (
 	"strings"
 	"time"
+
+	"go.rtnl.ai/quarterdeck/pkg/errors"
 )
 
 type LoginRequest struct {
@@ -41,13 +43,13 @@ type ResetPasswordChangeRequest struct {
 
 func (r *LoginRequest) Validate() (err error) {
 	if r.Email == "" {
-		err = ValidationError(err, MissingField("email"))
+		err = errors.ValidationError(err, errors.MissingField("email"))
 	}
 
 	if r.Password == "" {
-		err = ValidationError(err, MissingField("password"))
+		err = errors.ValidationError(err, errors.MissingField("password"))
 	} else if len(r.Password) < 8 {
-		err = ValidationError(err, IncorrectField("password", "must be at least 8 characters long"))
+		err = errors.ValidationError(err, errors.IncorrectField("password", "must be at least 8 characters long"))
 	}
 
 	return err
@@ -69,12 +71,12 @@ func (r *LoginRequest) Redirect() string {
 func (r *AuthenticateRequest) Validate() (err error) {
 	r.ClientID = strings.TrimSpace(r.ClientID)
 	if r.ClientID == "" {
-		err = ValidationError(err, MissingField("client_id"))
+		err = errors.ValidationError(err, errors.MissingField("client_id"))
 	}
 
 	r.ClientSecret = strings.TrimSpace(r.ClientSecret)
 	if r.ClientSecret == "" {
-		err = ValidationError(err, MissingField("client_secret"))
+		err = errors.ValidationError(err, errors.MissingField("client_secret"))
 	}
 	return err
 }
@@ -82,7 +84,7 @@ func (r *AuthenticateRequest) Validate() (err error) {
 func (r *ReauthenticateRequest) Validate() (err error) {
 	r.RefreshToken = strings.TrimSpace(r.RefreshToken)
 	if r.RefreshToken == "" {
-		err = ValidationError(err, MissingField("refresh_token"))
+		err = errors.ValidationError(err, errors.MissingField("refresh_token"))
 	}
 	return err
 }

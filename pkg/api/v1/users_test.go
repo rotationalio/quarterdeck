@@ -7,6 +7,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 	"go.rtnl.ai/quarterdeck/pkg/api/v1"
+	"go.rtnl.ai/quarterdeck/pkg/errors"
 	"go.rtnl.ai/quarterdeck/pkg/store/v1/models"
 	"go.rtnl.ai/ulid"
 )
@@ -169,7 +170,7 @@ func TestValidateUser(t *testing.T) {
 			ID:    ulid.MakeSecure(),
 		}
 
-		require.EqualError(t, user.Validate(), api.ReadOnlyField("id").Error())
+		require.EqualError(t, user.Validate(), errors.ReadOnlyField("id").Error())
 	})
 
 	t.Run("InvalidNonZeroLastLogin", func(t *testing.T) {
@@ -178,7 +179,7 @@ func TestValidateUser(t *testing.T) {
 			LastLogin: time.Now(),
 		}
 
-		require.EqualError(t, user.Validate(), api.ReadOnlyField("last_login").Error())
+		require.EqualError(t, user.Validate(), errors.ReadOnlyField("last_login").Error())
 	})
 
 	t.Run("InvalidNonZeroPermissions", func(t *testing.T) {
@@ -187,7 +188,7 @@ func TestValidateUser(t *testing.T) {
 			Permissions: []string{"a_permission", "b_permission"},
 		}
 
-		require.EqualError(t, user.Validate(), api.ReadOnlyField("permissions").Error())
+		require.EqualError(t, user.Validate(), errors.ReadOnlyField("permissions").Error())
 	})
 
 	t.Run("InvalidNonZeroCreated", func(t *testing.T) {
@@ -196,7 +197,7 @@ func TestValidateUser(t *testing.T) {
 			Created: time.Now(),
 		}
 
-		require.EqualError(t, user.Validate(), api.ReadOnlyField("created").Error())
+		require.EqualError(t, user.Validate(), errors.ReadOnlyField("created").Error())
 	})
 
 	t.Run("InvalidNonZeroModified", func(t *testing.T) {
@@ -205,7 +206,7 @@ func TestValidateUser(t *testing.T) {
 			Modified: time.Now(),
 		}
 
-		require.EqualError(t, user.Validate(), api.ReadOnlyField("modified").Error())
+		require.EqualError(t, user.Validate(), errors.ReadOnlyField("modified").Error())
 	})
 
 	t.Run("InvalidEmails", func(t *testing.T) {

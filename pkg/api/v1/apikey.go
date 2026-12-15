@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"time"
 
+	"go.rtnl.ai/quarterdeck/pkg/errors"
 	"go.rtnl.ai/quarterdeck/pkg/store/v1/models"
 	"go.rtnl.ai/ulid"
 )
@@ -62,35 +63,35 @@ func NewAPIKeyList(page *models.APIKeyList) (out *APIKeyList, err error) {
 
 func (k *APIKey) Validate() (err error) {
 	if !k.ID.IsZero() {
-		err = ValidationError(err, ReadOnlyField("id"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("id"))
 	}
 
 	if k.Description == "" {
-		err = ValidationError(err, MissingField("description"))
+		err = errors.ValidationError(err, errors.MissingField("description"))
 	}
 
 	if k.ClientID != "" {
-		err = ValidationError(err, ReadOnlyField("client_id"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("client_id"))
 	}
 
 	if k.Secret != "" {
-		err = ValidationError(err, ReadOnlyField("secret"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("secret"))
 	}
 
 	if k.LastSeen != nil {
-		err = ValidationError(err, ReadOnlyField("last_seen"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("last_seen"))
 	}
 
 	if !k.CreatedBy.IsZero() {
-		err = ValidationError(err, ReadOnlyField("created_by"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("created_by"))
 	}
 
 	if !k.Created.IsZero() {
-		err = ValidationError(err, ReadOnlyField("created"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("created"))
 	}
 
 	if !k.Modified.IsZero() {
-		err = ValidationError(err, ReadOnlyField("modified"))
+		err = errors.ValidationError(err, errors.ReadOnlyField("modified"))
 	}
 
 	// TODO: validate permissions

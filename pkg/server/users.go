@@ -339,8 +339,8 @@ func (s *Server) ChangePassword(c *gin.Context) {
 	}
 
 	if err = in.Validate(); err != nil {
-		var out interface{}
-		if verr, ok := err.(api.ValidationErrors); ok {
+		var out any
+		if verr, ok := err.(errors.ValidationErrors); ok {
 			out = gin.H{"FieldErrors": verr.Map()}
 		} else {
 			out = gin.H{"Error": err.Error()}
